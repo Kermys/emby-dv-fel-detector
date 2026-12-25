@@ -8,7 +8,15 @@ namespace Emby.DvFelDetector
         public override string EditorTitle => "Dolby Vision FEL Detector";
 
         public override string EditorDescription =>
-            "Detects true Dolby Vision Profile 7 Full Enhancement Layer (FEL) vs. Minimal Enhancement Layer (MEL) by inspecting the HEVC RPU header (disable_residual_flag), and automatically tags matching items in Emby.";
+            "Detects true Dolby Vision Profile 7 Full Enhancement Layer (FEL) vs. Minimal Enhancement Layer (MEL) by inspecting the HEVC RPU header (disable_residual_flag), tags matching items, and optionally marks the Video stream title.";
+
+        [DisplayName("Show P7 FEL directly in the Video header line")]
+        [Description("Appends '(P7 FEL)' (and '(P7 MEL)' when MEL tagging is enabled) directly to the Video DisplayTitle on the movie/episode page (e.g. '4K Dolby Vision HEVC (P7 FEL)') without touching Genres.")]
+        public bool ShowInVideoTitle { get; set; } = true;
+
+        [DisplayName("Also add DV-FEL to Genres (optional)")]
+        [Description("Disabled by default. When unchecked, any previously added DV-FEL/DV-MEL Genre entries are automatically cleaned up on the next scan.")]
+        public bool ShowFelInGenres { get; set; } = false;
 
         [DisplayName("Tag name for Dolby Vision P7 FEL")]
         [Description("Tag added to movies and episodes that contain a true Profile 7 FEL residual layer (disable_residual_flag = 0).")]
@@ -22,13 +30,17 @@ namespace Emby.DvFelDetector
         [Description("Tag added to Profile 7 MEL items when 'Also tag Dolby Vision P7 MEL items' is enabled.")]
         public string MelTagName { get; set; } = "DV-MEL";
 
-        [DisplayName("Also tag PGS/VobSub-only items")]
-        [Description("When enabled, tags Dolby Vision items that have graphical subtitles (PGS/VobSub) but no text subtitles (SRT/ASS/VTT) — useful when deciding between native TV apps and dedicated players.")]
-        public bool TagPgsOnlyItems { get; set; } = false;
+        [DisplayName("Also tag PGS-only / VobSub-only items")]
+        [Description("When enabled, tags Dolby Vision items that have graphical subtitles but no text subtitles (SRT/ASS/VTT), distinguishing between PGS and VobSub.")]
+        public bool TagGraphicalSubOnlyItems { get; set; } = false;
 
-        [DisplayName("Tag name for PGS/VobSub-only items")]
-        [Description("Tag added when 'Also tag PGS/VobSub-only items' is enabled.")]
+        [DisplayName("Tag name for PGS-only items")]
+        [Description("Tag added when an item has PGS subtitles and no text subtitles.")]
         public string PgsOnlyTagName { get; set; } = "PGS-Only";
+
+        [DisplayName("Tag name for VobSub-only items")]
+        [Description("Tag added when an item has VobSub/DVD subtitles and no text subtitles.")]
+        public string VobSubOnlyTagName { get; set; } = "VobSub-Only";
 
         [DisplayName("Automatically scan newly added items")]
         [Description("Automatically checks newly imported Dolby Vision Profile 7 movies and episodes in the background.")]

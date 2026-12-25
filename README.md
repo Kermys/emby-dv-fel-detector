@@ -1,6 +1,6 @@
 # Dolby Vision FEL Detector for Emby
 
-> **Status:** Public Beta (`v1.0.0-beta`) — built and tested against Emby Server `4.10.3.0` (`netstandard2.0`, compatible with Emby 4.8–4.10+).
+> **Status:** `v1.2.2` — verified live on Emby Server `4.10.3.0` (`netstandard2.0`, compatible with Emby 4.8–4.10+).
 
 <p align="center">
   <img src="src/thumb.png" alt="Dolby Vision FEL Detector" width="480" />
@@ -19,9 +19,10 @@ If you use both a native TV app (like **Emby for LG** with `dts_restore_plus`, w
 - **Zero external dependencies:** Pure-C# HEVC `NAL_UNSPEC62` (`7C 01 19`) + Dolby Vision `RpuDataHeader` parser (no `dovi_tool` or extra Docker mods needed).
 - **Fast & disk-friendly:** Queries Emby's DB for `ExtendedVideoTypes.DolbyVision` only and reads just the first few megabytes of Profile 7 files.
 - **Native Emby Settings UI** (`BasePluginSimpleUI`):
-  - Custom tag name for **P7 FEL** (default: `DV-FEL`)
-  - Optional tag for confirmed **P7 MEL** releases (default: `DV-MEL`)
-  - Optional tag for **PGS/VobSub-only** releases without text subtitles (default: `PGS-Only`)
+  - **Video header badge:** Displays `(P7 FEL)` (and optionally `(P7 MEL)`) directly in the movie/episode `Video` line (`4K Dolby Vision HEVC (P7 FEL)`) across all Emby apps without touching Genres
+  - Custom tag name for **P7 FEL** (default: `DV-FEL`) and optional **P7 MEL** tag (default: `DV-MEL`)
+  - Optional distinct tags for graphical-only subtitles (**`PGS-Only`** vs. **`VobSub-Only`** when no text subtitles like SRT/ASS/VTT exist)
+  - Optional Genre badge (`ShowFelInGenres`, off by default — automatically cleans up previously added FEL/MEL genre entries when disabled)
   - Automatic background scan when new items are added to your library
 - **Scheduled Task:** Appears under **Emby Dashboard → Scheduled Tasks → Library → Scan Dolby Vision Profile 7 (FEL / MEL)** with live progress reporting.
 

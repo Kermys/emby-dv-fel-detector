@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
+using MediaBrowser.Controller.Persistence;
 using MediaBrowser.Model.Entities;
 using MediaBrowser.Model.Logging;
 using MediaBrowser.Model.Tasks;
@@ -16,11 +17,11 @@ namespace Emby.DvFelDetector
         private readonly ILogger _logger;
         private readonly DvFelScanner _scanner;
 
-        public DvFelScanTask(ILibraryManager libraryManager, ILogManager logManager)
+        public DvFelScanTask(ILibraryManager libraryManager, IItemRepository itemRepository, ILogManager logManager)
         {
             _libraryManager = libraryManager;
             _logger = logManager.GetLogger("DvFelDetector");
-            _scanner = new DvFelScanner(libraryManager, _logger);
+            _scanner = new DvFelScanner(libraryManager, itemRepository, _logger);
         }
 
         public string Name => "Scan Dolby Vision Profile 7 (FEL / MEL)";
